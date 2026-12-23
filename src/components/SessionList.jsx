@@ -31,6 +31,11 @@ export function SessionList({ sessions, onToggleStatus, onDeleteSession }) {
                 <span>{session.date}</span>
                 <span>•</span>
                 <span>{session.duration} min</span>
+                <span>•</span>
+                <span>
+                  {session.pomodorosCompleted ?? 0}{' '}
+                  {(session.pomodorosCompleted ?? 0) === 1 ? 'pomodoro' : 'pomodoros'}
+                </span>
               </p>
             </div>
 

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { PomodoroTimer } from './components/PomodoroTimer.jsx';
 import { ProgressSummary } from './components/ProgressSummary.jsx';
 import { SessionFilters } from './components/SessionFilters.jsx';
 import { SessionForm } from './components/SessionForm.jsx';
@@ -40,10 +41,24 @@ export function App() {
       id: createSessionId(),
       ...validatedInput,
       status: 'PENDING',
+      pomodorosCompleted: 0,
       createdAt: new Date().toISOString(),
     };
     setSessions((prev) => [...prev, newSession]);
   }
+
+  const handleFocusComplete = useCallback((sessionId) => {
+    setSessions((prev) =>
+      prev.map((session) =>
+        session.id === sessionId && session.status === 'PENDING'
+          ? {
+              ...session,
+              pomodorosCompleted: (session.pomodorosCompleted ?? 0) + 1,
+            }
+          : session
+      )
+    );
+  }, []);
 
   function handleToggleStatus(sessionId) {
     setSessions((prev) =>
@@ -78,6 +93,10 @@ export function App() {
       <main className="main-grid">
         <div className="sidebar-column">
           <SessionForm onAddSession={handleAddSession} />
+          <PomodoroTimer
+            sessions={sessions}
+            onFocusComplete={handleFocusComplete}
+          />
         </div>
 
         <section className="card planner-column" aria-labelledby="sessions-heading">
