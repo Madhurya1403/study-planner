@@ -62,6 +62,14 @@ export function App() {
     setSessions((prev) => prev.filter((session) => session.id !== sessionId));
   }
 
+  function handleSaveEdit(updatedSession) {
+    setSessions(
+      visibleSessions.map((session) =>
+        session.id === updatedSession.id ? updatedSession : session
+      )
+    );
+  }
+
   return (
     <div className="app-shell">
       <header className="app-header">
@@ -94,6 +102,7 @@ export function App() {
             sessions={visibleSessions}
             onToggleStatus={handleToggleStatus}
             onDeleteSession={handleDeleteSession}
+            onSaveEdit={handleSaveEdit}
           />
         </section>
       </main>
