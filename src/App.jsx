@@ -3,6 +3,7 @@ import { ProgressSummary } from './components/ProgressSummary.jsx';
 import { SessionFilters } from './components/SessionFilters.jsx';
 import { SessionForm } from './components/SessionForm.jsx';
 import { SessionList } from './components/SessionList.jsx';
+import { StudyStreakCard } from './components/StudyStreakCard.jsx';
 import {
   computeProgressSummary,
   filterSessions,
@@ -10,6 +11,7 @@ import {
   sortSessions,
 } from './utils/sessionFilters.js';
 import { loadSessions, saveSessions } from './utils/storage.js';
+import { computeStudyStreaks } from './utils/streakUtils.js';
 
 function createSessionId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -34,6 +36,7 @@ export function App() {
   );
 
   const summary = useMemo(() => computeProgressSummary(sessions), [sessions]);
+  const streaks = useMemo(() => computeStudyStreaks(sessions), [sessions]);
 
   function handleAddSession(validatedInput) {
     const newSession = {
@@ -74,6 +77,7 @@ export function App() {
       </header>
 
       <ProgressSummary summary={summary} />
+      <StudyStreakCard streaks={streaks} />
 
       <main className="main-grid">
         <div className="sidebar-column">
