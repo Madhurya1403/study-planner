@@ -293,3 +293,25 @@ body {
   text-align: center;
   color: #64748b;
 }
+
+.streak-banner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.streak-banner__item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.streak-banner__value {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
