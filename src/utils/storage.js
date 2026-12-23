@@ -24,7 +24,9 @@ function isValidStoredSession(item) {
     item.duration <= MAX_DURATION_MINUTES &&
     VALID_PRIORITIES.includes(item.priority) &&
     VALID_STATUSES.includes(item.status) &&
-    typeof item.createdAt === 'string'
+    typeof item.createdAt === 'string' &&
+    (item.pomodorosCompleted === undefined ||
+      (Number.isInteger(item.pomodorosCompleted) && item.pomodorosCompleted >= 0))
   );
 }
 
